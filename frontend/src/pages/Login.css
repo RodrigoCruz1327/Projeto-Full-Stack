@@ -1,0 +1,164 @@
+/* ========================= */
+/*        FUNDO NEON         */
+/* ========================= */
+
+.auth-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: radial-gradient(circle at top, #0c0f1a, #020409 70%);
+  background-size: cover;
+
+  padding: 20px;
+}
+
+/* ========================= */
+/*        CARD NEON          */
+/* ========================= */
+
+.auth-card {
+  width: 100%;
+  max-width: 430px;
+  padding: 40px;
+
+  background: rgba(8, 12, 20, 0.7);
+  border-radius: 20px;
+  backdrop-filter: blur(18px);
+
+  border: 1px solid rgba(0, 255, 255, 0.25);
+
+  box-shadow: 
+    0 0 25px rgba(0, 255, 255, 0.25),
+    0 0 40px rgba(0, 255, 200, 0.18);
+
+  animation: fadeIn 0.8s ease;
+  text-align: center;
+}
+
+/* Título */
+.auth-card h2 {
+  font-size: 32px;
+  font-weight: 800;
+  color: #00eaff;
+  text-shadow: 0 0 12px #00eaffaa;
+}
+
+.subtitle {
+  color: #b7ffff;
+  opacity: 0.75;
+  margin-bottom: 28px;
+}
+
+/* ========================= */
+/*   INPUTS COM GLOW NEON    */
+/* ========================= */
+
+.input-group {
+  position: relative;
+  margin-bottom: 25px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 10px;
+
+  background: rgba(255, 255, 255, 0.08);
+  color: #e8ffff;
+
+  border: 1px solid rgba(0, 255, 255, 0.35);
+  font-size: 16px;
+
+  transition: 0.25s;
+}
+
+.input-group input:focus {
+  border-color: #00faff;
+  box-shadow: 0 0 10px #00faffcc;
+  background: rgba(0, 255, 255, 0.05);
+  outline: none;
+}
+
+/* Label flutuante */
+.input-group label {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  transform: translateY(-50%);
+  pointer-events: none;
+
+  color: #b9e7ff;
+  transition: 0.25s;
+}
+
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label {
+  top: -10px;
+  font-size: 13px;
+
+  background: #031017;
+  padding: 0 6px;
+  border-radius: 6px;
+
+  color: #00faff;
+  text-shadow: 0 0 8px #00eaff88;
+}
+
+/* ========================= */
+/*  BOTÃO ESTILO CYBERPUNK   */
+/* ========================= */
+
+.auth-btn {
+  width: 100%;
+  padding: 14px;
+  border-radius: 10px;
+
+  background: linear-gradient(90deg, #00faff, #00ffbf);
+  color: #001010;
+  font-weight: 800;
+
+  border: none;
+  cursor: pointer;
+
+  transition: 0.25s;
+  box-shadow: 0 0 15px #00ffe6aa;
+}
+
+.auth-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 
+    0 0 20px #00ffe6,
+    0 0 35px #00ffd5aa;
+}
+
+/* ========================= */
+/*      LINK REGISTRAR       */
+/* ========================= */
+
+.switch {
+  margin-top: 16px;
+  color: #b8ffff;
+}
+
+.switch a {
+  color: #00faff;
+  font-weight: 700;
+  text-shadow: 0 0 8px #00faff88;
+}
+
+/* ========================= */
+/*        ANIMAÇÃO           */
+/* ========================= */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,83 @@
+/* ============================
+   PRODUCT CARD — CSS ISOLADO
+============================ */
+
+/* CARD PRINCIPAL */
+.product-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: 0 0 20px rgba(0, 255, 150, 0.05);
+  transition: 0.3s;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 35px rgba(0, 255, 150, 0.12);
+}
+
+/* Imagem */
+.product-card .product-image {
+  height: 180px;
+  width: 100%;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* Título */
+.product-card .product-title {
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+
+/* Preço */
+.product-card .product-price {
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #00cc88;
+}
+
+/* BOTÕES */
+.product-card .card-overlay {
+  display: flex;
+  gap: 8px;
+}
+
+/* BOTÃO VER / ADICIONAR */
+.product-card .view-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  padding: 8px 14px;
+  border-radius: 10px;
+
+  border: 1px solid #00ff99;
+  background: rgba(0, 255, 153, 0.06);
+
+  color: #00ff99;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+
+  text-decoration: none;
+
+  transition: 0.3s ease;
+}
+
+/* HOVER */
+.product-card .view-btn:hover {
+  background: rgba(0, 255, 153, 0.25);
+  transform: translateY(-2px);
+}
+
+/* setinha animando */
+.product-card .view-btn .arrow {
+  transition: 0.3s ease;
+}
+
+.product-card .view-btn:hover .arrow {
+  transform: translateX(4px);
+}

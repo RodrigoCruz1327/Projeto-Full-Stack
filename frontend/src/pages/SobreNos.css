@@ -1,0 +1,105 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  color: #000;
+}
+
+/* FUNDO IGUAL AO HOME */
+.animated-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 20% 20%, #d7e6ff, transparent 60%),
+              radial-gradient(circle at 80% 80%, #ffe1e1, transparent 60%);
+  filter: blur(80px);
+  z-index: -1;
+  animation: floatBg 10s infinite alternate;
+}
+
+@keyframes floatBg {
+  0% { transform: translateY(0px); }
+  100% { transform: translateY(30px); }
+}
+
+.sobre-container {
+  padding: 100px 20px;
+  text-align: center;
+}
+
+/* TITULO */
+.sobre-header h1 {
+  font-size: 42px;
+  font-weight: 800;
+  color: #0077ff;
+}
+
+.sobre-header p {
+  font-size: 20px;
+  margin-top: 10px;
+  color: #333;
+}
+
+/* SESSÕES */
+.sobre-section {
+  margin-top: 60px;
+}
+
+.sobre-section h2 {
+  font-size: 28px;
+  color: #0077ff;
+  margin-bottom: 15px;
+}
+
+.sobre-section p {
+  color: #333;
+  font-size: 18px;
+  max-width: 800px;
+  margin: auto;
+}
+
+.valores-lista {
+  list-style: none;
+  padding: 0;
+  margin-top: 20px;
+  color: #222;
+  font-size: 18px;
+}
+
+/* CONTATO */
+.contato-section {
+  margin-top: 80px;
+}
+
+.contato-cards {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.contato-card {
+  background: rgba(255,255,255,0.8);
+  padding: 20px;
+  border-radius: 12px;
+  width: 260px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.botao-contato-link {
+  display: inline-block;
+  margin-top: 40px;
+  background: #0077ff;
+  padding: 12px 24px;
+  color: white;
+  border-radius: 10px;
+  font-size: 18px;
+  text-decoration: none;
+}

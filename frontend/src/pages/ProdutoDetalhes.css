@@ -1,0 +1,96 @@
+.produto-detalhes-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+.btn-voltar {
+  background: transparent;
+  border: none;
+  font-size: 18px;
+  color: #00ff99;
+  cursor: pointer;
+  margin-bottom: 20px;
+  transition: 0.2s;
+}
+
+.btn-voltar:hover {
+  opacity: 0.6;
+}
+
+.produto-grid {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 30px;
+}
+
+.produto-img-wrapper {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.produto-img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+}
+
+.produto-info-card {
+  background: #0d0d0d;
+  padding: 25px;
+  border-radius: 16px;
+  border: 1px solid rgba(0, 255, 130, 0.2);
+  box-shadow: 0 0 40px rgba(0, 255, 130, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.produto-preco {
+  font-size: 32px;
+  color: #00ff99;
+  margin: 0;
+  font-weight: 700;
+}
+
+.btn-add,
+.btn-finalizar {
+  width: 100%;
+  padding: 14px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+/* Botão verde */
+.btn-add {
+  background: #00ff99;
+  border: none;
+}
+
+.btn-add:hover {
+  opacity: 0.8;
+}
+
+/* Botão transparente */
+.btn-finalizar {
+  background: transparent;
+  color: #00ff99;
+  border: 1px solid #00ff99;
+}
+
+.btn-finalizar:hover {
+  background: rgba(0, 255, 130, 0.1);
+}
+
+.produto-nome {
+  margin-top: 30px;
+  font-size: 32px;
+}
+
+.produto-desc {
+  color: #888;
+  margin-top: 5px;
+}
