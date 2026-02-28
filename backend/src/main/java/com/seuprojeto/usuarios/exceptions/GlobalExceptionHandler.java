@@ -10,6 +10,8 @@ import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
 
+// Classe global que intercepta exceções lançadas nos controllers
+// Evita repetir try/catch em cada endpoint
 @ControllerAdvice
 public class GlobalExceptionHandler {
 
@@ -19,6 +21,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(ResourceNotFoundException.class)
     public ResponseEntity<Object> handleNotFound(ResourceNotFoundException ex) {
 
+        // Monta um JSON padronizado de erro
         Map<String, Object> error = new HashMap<>();
         error.put("status", HttpStatus.NOT_FOUND.value());
         error.put("message", ex.getMessage());
@@ -37,11 +40,13 @@ public class GlobalExceptionHandler {
         error.put("status", HttpStatus.BAD_REQUEST.value());
         error.put("timestamp", LocalDateTime.now());
 
+        // Captura todos os erros de campo do DTO validado
         Map<String, String> fieldErrors = new HashMap<>();
         ex.getBindingResult().getFieldErrors().forEach(field ->
                 fieldErrors.put(field.getField(), field.getDefaultMessage())
         );
 
+        // Adiciona os erros detalhados no JSON
         error.put("errors", fieldErrors);
 
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
@@ -72,7 +77,8 @@ public class GlobalExceptionHandler {
         error.put("message", "Erro interno no servidor");
         error.put("timestamp", LocalDateTime.now());
 
-        ex.printStackTrace(); // útil no desenvolvimento
+        // Mostra stacktrace no console (ideal apenas em dev)
+        ex.printStackTrace();
 
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(error);
     }

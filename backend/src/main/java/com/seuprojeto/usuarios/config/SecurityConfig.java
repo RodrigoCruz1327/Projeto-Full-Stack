@@ -15,65 +15,96 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
+// Classe principal de configuração de segurança
 @Configuration
-@EnableMethodSecurity(prePostEnabled = true)
+@EnableMethodSecurity(prePostEnabled = true) // Permite uso de @PreAuthorize nos métodos
 public class SecurityConfig {
 
     private final JwtUtil jwtUtil;
     private final CustomUserDetailsService customUserDetailsService;
 
+    // Injeção de dependências necessárias para autenticação
     public SecurityConfig(JwtUtil jwtUtil, CustomUserDetailsService customUserDetailsService) {
         this.jwtUtil = jwtUtil;
         this.customUserDetailsService = customUserDetailsService;
     }
 
+    // Configuração principal do Spring Security
     @Bean
-public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
-    JwtAuthenticationFilter jwtFilter = new JwtAuthenticationFilter(jwtUtil);
+        // Cria o filtro responsável por validar o JWT em cada requisição
+        JwtAuthenticationFilter jwtFilter = new JwtAuthenticationFilter(jwtUtil);
 
-    http
-        .csrf(csrf -> csrf.disable())
-        .cors(cors -> {}) // <-- ATIVA O CORS DO SPRING
-        .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-        .authorizeHttpRequests(auth -> auth
-            .requestMatchers(
-                "/api/v1/auth/**",
-                "/api/v1/produtos/**",
-                "/pagamentos/**", // <-- LIBERA O MERCADO PAGO
-                "/h2-console/**",
-                "/v3/api-docs/**",
-                "/swagger-ui/**"
-            ).permitAll()
-            .anyRequest().authenticated()
-        )
-        .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
+        http
+            // Desativa CSRF (comum em APIs stateless com JWT)
+            .csrf(csrf -> csrf.disable())
 
-    http.headers(headers -> headers.frameOptions(frame -> frame.disable()));
+            // Ativa CORS usando configuração definida abaixo
+            .cors(cors -> {})
 
-    return http.build();
-}
+            // Define que a aplicação não usará sessão (stateless)
+            .sessionManagement(sm ->
+                sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
+            )
 
-@Bean
-public CorsConfigurationSource corsConfigurationSource() {
-    CorsConfiguration config = new CorsConfiguration();
-    config.setAllowCredentials(true);
+            // Define regras de autorização
+            .authorizeHttpRequests(auth -> auth
 
-    config.addAllowedOrigin("http://localhost:5173"); // front local
-    config.addAllowedOrigin("https://seu-dominio.com"); // produção
+                // Rotas públicas (não precisam de autenticação)
+                .requestMatchers(
+                    "/api/v1/auth/**",       // login e registro
+                    "/api/v1/produtos/**",   // produtos liberados
+                    "/pagamentos/**",        // integração Mercado Pago
+                    "/h2-console/**",        // console do banco H2
+                    "/v3/api-docs/**",       // documentação OpenAPI
+                    "/swagger-ui/**"         // Swagger UI
+                ).permitAll()
 
-    config.addAllowedHeader("*");
-    config.addAllowedMethod("*");
+                // Qualquer outra rota precisa estar autenticada
+                .anyRequest().authenticated()
+            )
 
-    UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
-    source.registerCorsConfiguration("/**", config);
+            // Adiciona o filtro JWT antes do filtro padrão de autenticação
+            .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
 
-    return source;
-}
+        // Permite que o H2 Console funcione (desativa proteção de frame)
+        http.headers(headers ->
+            headers.frameOptions(frame -> frame.disable())
+        );
 
+        return http.build();
+    }
 
+    // Configuração de CORS usada pelo Spring Security
+    @Bean
+    public CorsConfigurationSource corsConfigurationSource() {
 
+        CorsConfiguration config = new CorsConfiguration();
 
+        // Permite envio de cookies e headers de autenticação
+        config.setAllowCredentials(true);
+
+        // Origens permitidas
+        config.addAllowedOrigin("http://localhost:5173"); // frontend local
+        config.addAllowedOrigin("https://seu-dominio.com"); // produção
+
+        // Permite qualquer header
+        config.addAllowedHeader("*");
+
+        // Permite qualquer método (GET, POST, etc)
+        config.addAllowedMethod("*");
+
+        UrlBasedCorsConfigurationSource source =
+                new UrlBasedCorsConfigurationSource();
+
+        // Aplica configuração para todas as rotas
+        source.registerCorsConfiguration("/**", config);
+
+        return source;
+    }
+
+    // Bean para criptografar senhas com BCrypt
     @Bean
     public BCryptPasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();

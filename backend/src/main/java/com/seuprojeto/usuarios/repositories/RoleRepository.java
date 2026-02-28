@@ -7,8 +7,14 @@ import org.springframework.stereotype.Repository;
 
 import com.seuprojeto.usuarios.models.RoleModel;
 
+// Marca como componente de repositório do Spring
 @Repository
-public interface RoleRepository extends JpaRepository<RoleModel, Long> { // <<-- mudou de UUID para Long
+// <RoleModel, Long>
+// RoleModel = entidade
+// Long = tipo da chave primária (id)
+public interface RoleRepository extends JpaRepository<RoleModel, Long> {
 
+    // Método de consulta automática pelo nome da role
+    // O Spring Data JPA cria a query sozinho baseado no nome do método
     Optional<RoleModel> findByRoleName(String roleName);
 }
